@@ -61,7 +61,7 @@ release.addEventListener('click', event => {
 
 // Keep the first scene visible until the requested image is decoded.
 const scenes = all('.scene');
-const locations = ['Sierra Nevada, CA', 'Canyon Country, UT', 'Alpine Lakes, CA'];
+const sceneLabels = ['Lakeshore', 'On the trail', 'Forest camp'];
 let scene = 0;
 async function shiftScene(offset) {
   scene = (scene + offset + scenes.length) % scenes.length;
@@ -72,10 +72,13 @@ async function shiftScene(offset) {
     return;
   }
   if (scenes[scene] !== next) return;
-  scenes.forEach(img => img.classList.toggle('selected', img === next));
+  scenes.forEach(img => {
+    img.classList.toggle('selected', img === next);
+    img.setAttribute('aria-hidden', img !== next);
+  });
   $('.counter strong').textContent = String(scene + 1).padStart(2, '0');
   $('.counter i').style.transform = 'translateX(' + scene * 100 + '%)';
-  $('.location span').textContent = locations[scene];
+  $('.location span').textContent = sceneLabels[scene];
 }
 $('.prev').addEventListener('click', () => shiftScene(-1));
 $('.next').addEventListener('click', () => shiftScene(1));

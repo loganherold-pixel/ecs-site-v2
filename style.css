@@ -55,10 +55,13 @@ img{display:block}
 /* The scenes are selected by the visitor. Keep the information in place as they change. */
 .hero{position:relative;isolation:isolate;background:#0c1011}
 .scenery,.scene,.scenery:after{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
-.scenery{z-index:-1}
-.scene{object-fit:cover;opacity:0;transition:opacity .6s;object-position:64% 40%}
+.scenery{z-index:-1;background:radial-gradient(ellipse at 55% -30%,#374957,transparent 65%),#090d10}
+.scene{left:auto;object-fit:cover;opacity:0;transition:opacity .6s;mask-image:linear-gradient(to right,transparent,#000 39%)}
+.shore{width:74%;object-position:right 87%}
+.trail{width:68%;object-position:center 48%}
+.camp{width:76%;right:-11%;object-position:center 98%}
 .scene.selected{opacity:1}
-.scenery:after{content:"";background:linear-gradient(90deg,#07090bd6 0%,#090b0da3 22%,#090a0b55 42%,transparent 62%),linear-gradient(0deg,#07090be8,#080a0b40 18%,transparent 45%)}
+.scenery:after{content:"";background:linear-gradient(90deg,#07090bdd,#07090bc7 33%,#07090b9e 47%,transparent 62%),linear-gradient(0deg,#07090bf2,#080a0b1c 19%,transparent 35%)}
 .hero-inside{display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(550px,44vw,820px);padding-top:clamp(64px,6vw,124px);padding-bottom:clamp(28px,2.3vw,44px);gap:54px}
 .hero-message{margin-block:auto}
 .kicker,.location,.counter,.tag,.map-strip small,.widget small,.turn small,.estimate>span{font:600 12px/1.45 var(--mono);letter-spacing:.12em;text-transform:uppercase}
@@ -104,7 +107,7 @@ h1{font-size:clamp(64px,6.65vw,119px);line-height:.93;letter-spacing:-.018em;mar
 .text-link:hover svg{transform:translateX(4px)}
 .example{position:relative;isolation:isolate;container-type:inline-size;aspect-ratio:5/3.25;border-radius:14px;overflow:hidden;border:1px solid #444949;background:#111415;box-shadow:0 24px 62px #0004}
 .map:before,.rig:before{content:"";position:absolute;inset:0;z-index:-1;background:center/cover url(assets/terrain.webp);filter:saturate(.5) brightness(.8)}
-.rig:before{background:#161919 center/cover no-repeat url(assets/profile.webp);filter:none;bottom:15%}
+.rig:before{background:#161919 18% 100%/cover no-repeat url(assets/ram-profile.webp);filter:none;bottom:20%}
 .tag,.turn,.map-point,.map-strip,.estimate,.arrow-marker{position:absolute}
 .tag,.turn{display:flex;align-items:center;left:4%;top:6%;padding:9px 13px;color:white;background:#0c1011ee;border:1px solid #ffffff40;border-radius:5px;gap:10px}
 .tag,.turn small,.map-strip small,.widget small{font-size:clamp(10px,1.75cqw,13px);letter-spacing:.09em}
@@ -116,7 +119,7 @@ h1{font-size:clamp(64px,6.65vw,119px);line-height:.93;letter-spacing:-.018em;mar
 .map-point{display:flex;align-items:center;flex-direction:column;transform:translate(-50%,-100%);font-weight:800;font-size:clamp(12px,2.35cqw,18px);text-shadow:0 1px 3px #000,0 2px 9px #000;background:#080a0be0;padding:2px 9px;border-radius:4px;white-space:nowrap}
 .map-point:after{content:"";position:absolute;bottom:calc(-1.2em - 6px);width:1.2em;height:1.2em;border:3px solid white;background:var(--gold);border-radius:50%;box-shadow:0 0 0 6px #ff9b3233,0 0 14px #000}
 .map-point{margin-top:calc(-.6em - 6px)}
-.ridge img{position:absolute;inset:0;width:100%;height:85%;object-fit:cover;object-position:center 32%}
+.ridge img{position:absolute;inset:0;width:100%;height:85%;object-fit:cover;object-position:center 72%}
 .map-strip,.estimate{width:100%;bottom:0;background:#0c1010f2;border-top:1px solid #ffffff2a}
 .map-strip{display:grid;grid-template-columns:1.2fr 1fr 1fr;padding:3.2% 0}
 .map-strip>span{padding-inline:12%;border-left:1px solid #ffffff30;white-space:nowrap}
@@ -194,7 +197,6 @@ dialog h2{font-size:48px}
 dialog p:not(.kicker){font-size:16px}
 dialog .button{margin-top:25px}
 @media(min-width:2000px){
-  .scene{object-position:50% 52%}
   .scenery{max-width:2280px;margin:auto;mask-image:linear-gradient(90deg,transparent,black 12%,black 92%,transparent)}
 }
 @media(max-width:1199px){
@@ -202,7 +204,7 @@ dialog .button{margin-top:25px}
   .wide{width:91%}
   .mast .brand img{width:125px}
   .scenery{height:min(44.3vw,100%)}
-  .scenery:after{background:linear-gradient(90deg,#080b0de0,#080a0d66 40%,transparent 58%),linear-gradient(0deg,#0c1011,transparent 25%)}
+  .scenery:after{background:linear-gradient(90deg,#080b0de0,#080a0db3 46%,transparent 63%),linear-gradient(0deg,#0c1011,transparent 16%)}
   .hero-inside{min-height:clamp(510px,49vw,575px);padding-top:52px;gap:48px}
   .intro{max-width:25em}
   .module,.demo-inner{gap:5%}
@@ -221,9 +223,8 @@ dialog .button{margin-top:25px}
   h1{font-size:7vw}
   .intro{font-size:16px;max-width:43vw}
   .hero-inside{min-height:465px;padding-top:48px;gap:44px}
-  .scene{object-position:64% 50%}
   .scenery{height:45vw}
-  .scenery:after{background:linear-gradient(90deg,#090b0de6,#090b0d99 42%,transparent 65%),linear-gradient(0deg,#0c1011,transparent 28%)}
+  .scenery:after{background:linear-gradient(90deg,#090b0de6,#090b0dbc 46%,transparent 63%),linear-gradient(0deg,#0c1011,transparent 16%)}
   .kicker{font-size:11px}
   .actions .button{font-size:14px;min-height:48px;padding:0 17px;gap:11px}
   .modules button{flex-direction:column;gap:7px;text-align:center;padding-block:20px;font-size:16px}
@@ -253,15 +254,18 @@ dialog .button{margin-top:25px}
   .hero-inside{padding-top:clamp(36px,7.3vw,55px);padding-bottom:20px;gap:0;min-height:0}
   .hero-message{margin:0}
   .hero{background:#0a0c0d}
-  .scene{object-position:90% 50%}
-  .scenery{top:auto;bottom:14px;height:clamp(295px,69vw,440px)}
-  .scenery:after{background:linear-gradient(180deg,#0a0c0d 0%,#0a0c0d4d 13%,transparent 29%,transparent 71%,#0a0c0d 100%)}
+  .scene{width:100%;mask-image:none}
+  .shore{object-position:right bottom}
+  .trail{object-position:center 48%}
+  .camp{right:0;object-position:45% bottom}
+  .scenery{top:auto;bottom:42px;height:clamp(295px,69vw,440px)}
+  .scenery:after{background:linear-gradient(180deg,#0a0c0d 0%,#0a0c0d4d 13%,transparent 29%,transparent 84%,#0a0c0d 100%)}
   .kicker,.location{font-size:11px}
   h1{font-size:11.5vw;margin:16px 0}
   .intro{font-size:16px;max-width:29em;line-height:1.55}
   .actions{margin-top:22px;gap:12px}
   .actions .button{min-height:48px;font-size:14px;padding:0 18px}
-  .gallery{margin-top:calc(clamp(295px,69vw,440px) - 26px)}
+  .gallery{margin-top:calc(clamp(295px,69vw,440px) + 2px)}
   .round{width:40px;height:40px}
   .round svg{width:19px;height:19px}
   .scene-controls{gap:8px}
@@ -292,13 +296,13 @@ dialog .button{margin-top:25px}
   h1{font-size:11.9vw}
   .intro{font-size:15px}
   .scenery{height:69vw}
-  .gallery{margin-top:calc(69vw - 25px)}
-  .scene{object-position:94% 50%}
+  .gallery{margin-top:calc(69vw + 3px)}
   .location{font-size:10px}
   .modules button{padding:18px 0;font-size:clamp(10px,2.86vw,14px)}
   .modules svg{width:24px}
   .module .example{aspect-ratio:1.34}
-  .rig:before{background-size:100% auto;mask-image:linear-gradient(transparent,black 14%,black 85%,transparent)}
+  .rig:before{bottom:24%}
+
   .map-strip>span{padding-inline:9%}
   .map-strip small,.tag,.widget small{font-size:9px;letter-spacing:.03em}
   .tag{top:4%;padding:6px 9px}
